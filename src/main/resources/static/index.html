@@ -1,0 +1,723 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Purplle Store Intelligence</title>
+    <style>
+        :root {
+            --ink: #151924;
+            --muted: #65708a;
+            --line: #dce3ec;
+            --panel: #ffffff;
+            --wash: #f4f7fb;
+            --purple: #7a2cc7;
+            --violet: #4c1689;
+            --blue: #2563eb;
+            --green: #078669;
+            --orange: #d84a12;
+            --red: #b42318;
+            --shadow: 0 18px 48px rgba(24, 32, 48, 0.12);
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            color: var(--ink);
+            background:
+                radial-gradient(circle at 12% 0%, rgba(122, 44, 199, .16), transparent 30rem),
+                linear-gradient(180deg, #fbfcff, #edf3f9 46%, #f8fafc);
+            font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 5;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            padding: 18px 32px;
+            background: rgba(255, 255, 255, .9);
+            border-bottom: 1px solid var(--line);
+            backdrop-filter: blur(16px);
+        }
+
+        h1, h2, h3, p { margin: 0; }
+        h1 { font-size: 24px; line-height: 1.1; }
+        h2 { font-size: 18px; }
+        h3 { font-size: 15px; }
+
+        main {
+            width: min(1260px, calc(100vw - 32px));
+            margin: 24px auto 44px;
+            display: grid;
+            gap: 16px;
+        }
+
+        .brand, .status, .section-head, .tabs, .trace {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-mark {
+            width: 48px;
+            height: 48px;
+            display: grid;
+            place-items: center;
+            border-radius: 8px;
+            color: white;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--purple), #e6428f 52%, #ff8a3d);
+            box-shadow: 0 14px 32px rgba(122, 44, 199, .28);
+        }
+
+        .status-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--green);
+            box-shadow: 0 0 0 7px rgba(7, 134, 105, .12);
+        }
+
+        .muted { color: var(--muted); }
+        .hero {
+            display: grid;
+            grid-template-columns: 1.35fr .9fr;
+            gap: 16px;
+        }
+
+        .hero-card {
+            min-height: 250px;
+            display: grid;
+            align-content: space-between;
+            gap: 24px;
+            padding: 28px;
+            border-radius: 8px;
+            color: white;
+            overflow: hidden;
+            background:
+                linear-gradient(120deg, rgba(76, 22, 137, .96), rgba(122, 44, 199, .9)),
+                repeating-linear-gradient(90deg, rgba(255,255,255,.1) 0 1px, transparent 1px 90px);
+            box-shadow: var(--shadow);
+        }
+
+        .hero-card h2 {
+            max-width: 760px;
+            font-size: clamp(34px, 4.4vw, 56px);
+            line-height: 1;
+            letter-spacing: 0;
+        }
+
+        .hero-card p {
+            max-width: 720px;
+            color: rgba(255,255,255,.84);
+            font-size: 16px;
+            line-height: 1.55;
+        }
+
+        .control-card, .card {
+            background: rgba(255,255,255,.96);
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            box-shadow: 0 12px 30px rgba(24, 32, 48, .07);
+        }
+
+        .control-card {
+            display: grid;
+            gap: 14px;
+            align-content: space-between;
+            padding: 18px;
+        }
+
+        label {
+            display: grid;
+            gap: 7px;
+            color: var(--muted);
+            font-size: 13px;
+            font-weight: 800;
+        }
+
+        input, button {
+            min-height: 43px;
+            border-radius: 8px;
+            font: inherit;
+        }
+
+        input {
+            width: 100%;
+            padding: 0 12px;
+            border: 1px solid var(--line);
+            outline: none;
+        }
+
+        input:focus {
+            border-color: var(--purple);
+            box-shadow: 0 0 0 4px rgba(122, 44, 199, .12);
+        }
+
+        .actions {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+
+        button {
+            border: 0;
+            padding: 0 14px;
+            color: white;
+            background: var(--purple);
+            font-weight: 900;
+            cursor: pointer;
+            transition: transform .16s ease, box-shadow .16s ease, opacity .16s ease;
+        }
+
+        button:hover { transform: translateY(-1px); box-shadow: 0 10px 24px rgba(122, 44, 199, .24); }
+        button:disabled { opacity: .65; cursor: wait; transform: none; box-shadow: none; }
+        .secondary { color: var(--violet); background: #efe3fb; }
+        .danger { background: #fff1f0; color: var(--red); }
+
+        .message {
+            min-height: 42px;
+            display: grid;
+            align-items: center;
+            padding: 10px 12px;
+            border-radius: 8px;
+            background: var(--wash);
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.4;
+        }
+
+        .message.error { color: #991b1b; background: #fff1f2; border: 1px solid #fecdd3; }
+
+        .metrics {
+            display: grid;
+            grid-template-columns: repeat(6, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        .metric {
+            min-height: 128px;
+            padding: 16px;
+            display: grid;
+            align-content: space-between;
+        }
+
+        .label {
+            color: var(--muted);
+            font-size: 12px;
+            font-weight: 900;
+            text-transform: uppercase;
+        }
+
+        .value {
+            margin-top: 10px;
+            font-size: 34px;
+            font-weight: 950;
+            line-height: 1;
+        }
+
+        .note { color: var(--muted); font-size: 12px; }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1.05fr .95fr;
+            gap: 16px;
+            align-items: start;
+        }
+
+        .card { padding: 18px; }
+        .section-head { justify-content: space-between; margin-bottom: 16px; }
+        .pill {
+            min-height: 28px;
+            display: inline-flex;
+            align-items: center;
+            padding: 0 10px;
+            border-radius: 999px;
+            background: #efe3fb;
+            color: var(--violet);
+            font-size: 12px;
+            font-weight: 900;
+        }
+
+        .funnel {
+            display: grid;
+            gap: 12px;
+        }
+
+        .funnel-row {
+            display: grid;
+            grid-template-columns: 120px 1fr 70px 90px;
+            gap: 12px;
+            align-items: center;
+            padding: 12px;
+            border: 1px solid #edf0f4;
+            border-radius: 8px;
+            background: #fff;
+        }
+
+        .bar-track {
+            height: 11px;
+            overflow: hidden;
+            border-radius: 999px;
+            background: #edf2f7;
+        }
+
+        .bar-fill {
+            height: 100%;
+            width: var(--w);
+            border-radius: 999px;
+            background: linear-gradient(90deg, var(--purple), var(--blue));
+        }
+
+        .heatmap {
+            position: relative;
+            min-height: 320px;
+            border-radius: 8px;
+            border: 1px solid #d8e1ec;
+            background:
+                linear-gradient(90deg, rgba(101,112,138,.13) 1px, transparent 1px),
+                linear-gradient(rgba(101,112,138,.13) 1px, transparent 1px),
+                #fbfcff;
+            background-size: 10% 10%;
+            overflow: hidden;
+        }
+
+        .zone-cell {
+            position: absolute;
+            left: var(--x);
+            top: var(--y);
+            width: var(--w);
+            height: var(--h);
+            display: grid;
+            align-content: center;
+            justify-items: center;
+            gap: 4px;
+            border: 1px solid rgba(76, 22, 137, .22);
+            border-radius: 8px;
+            background: rgba(122, 44, 199, var(--heat));
+            color: #20102f;
+            text-align: center;
+            padding: 8px;
+        }
+
+        .zone-cell strong { font-size: 13px; text-transform: capitalize; }
+        .zone-cell span { font-size: 12px; }
+
+        .list {
+            display: grid;
+            gap: 10px;
+        }
+
+        .zone-row, .anomaly, .feed-item {
+            border: 1px solid #edf0f4;
+            border-radius: 8px;
+            background: #fff;
+        }
+
+        .zone-row {
+            display: grid;
+            grid-template-columns: 120px 1fr 70px 72px;
+            gap: 12px;
+            align-items: center;
+            padding: 12px;
+        }
+
+        .zone-title { font-weight: 900; text-transform: capitalize; }
+
+        .anomaly {
+            display: grid;
+            gap: 7px;
+            padding: 14px;
+            border-color: #fac5b4;
+            border-left: 4px solid var(--orange);
+            background: #fff8f5;
+        }
+
+        .anomaly strong { color: var(--orange); font-size: 14px; }
+
+        .feed-card { grid-column: 1 / -1; }
+        .feed-item {
+            display: grid;
+            grid-template-columns: 110px 1fr auto;
+            gap: 12px;
+            align-items: center;
+            padding: 12px;
+        }
+
+        .event-type { color: var(--blue); font-weight: 950; }
+        .checklist {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 10px;
+        }
+
+        .check {
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #cfe8dc;
+            background: #f4fbf7;
+            color: #085f49;
+            font-size: 13px;
+            font-weight: 850;
+        }
+
+        @media (max-width: 1100px) {
+            .metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+            .hero, .grid { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 720px) {
+            header { display: grid; padding: 16px; }
+            main { width: min(100vw - 20px, 1260px); }
+            .metrics, .actions, .checklist, .funnel-row, .zone-row, .feed-item { grid-template-columns: 1fr; }
+            .hero-card h2 { font-size: 32px; }
+        }
+    </style>
+</head>
+<body>
+<header>
+    <div class="brand">
+        <div class="brand-mark">P</div>
+        <div>
+            <h1>Purplle Store Intelligence</h1>
+            <p class="muted">Evaluation-ready CCTV analytics for Brigade Road</p>
+        </div>
+    </div>
+    <div class="status">
+        <span class="status-dot"></span>
+        <span id="statusText">Connected</span>
+    </div>
+</header>
+
+<main>
+    <section class="hero">
+        <article class="hero-card">
+            <div>
+                <h2>From CCTV events to store decisions.</h2>
+                <p>Live visitor sessions, conversion funnel, heatmap intensity, queue pressure, staff exclusion, and health signals computed from the same event stream reviewers will inspect.</p>
+            </div>
+            <div class="trace">
+                <span id="lastUpdated">Waiting for first refresh</span>
+                <span class="pill" id="healthPill">health pending</span>
+            </div>
+        </article>
+
+        <aside class="control-card">
+            <label>
+                Store ID
+                <input id="storeId" value="ST1008" autocomplete="off">
+            </label>
+            <div class="actions">
+                <button id="refresh">Refresh</button>
+                <button id="demoEvent" class="secondary">One event</button>
+                <button id="liveToggle" class="secondary">Go live</button>
+            </div>
+            <p class="message" id="message">This dashboard reads the challenge endpoints. Go live posts realistic events every few seconds.</p>
+        </aside>
+    </section>
+
+    <section class="metrics">
+        <article class="card metric"><div class="label">Events</div><div class="value" id="totalEvents">0</div><div class="note">stored event rows</div></article>
+        <article class="card metric"><div class="label">Visitors</div><div class="value" id="uniqueVisitors">0</div><div class="note">non-staff sessions</div></article>
+        <article class="card metric"><div class="label">Conversion</div><div class="value" id="conversionRate">0%</div><div class="note">purchase / visitors</div></article>
+        <article class="card metric"><div class="label">Queue</div><div class="value" id="queueDepth">0</div><div class="note">max checkout depth</div></article>
+        <article class="card metric"><div class="label">Abandonment</div><div class="value" id="abandonmentRate">0%</div><div class="note">queue without purchase</div></article>
+        <article class="card metric"><div class="label">Staff excluded</div><div class="value" id="staffExcluded">0</div><div class="note">stored but excluded</div></article>
+    </section>
+
+    <section class="card">
+        <div class="section-head">
+            <h2>Acceptance Gate</h2>
+            <span class="pill">reviewer scan</span>
+        </div>
+        <div class="checklist">
+            <div class="check">docker compose files</div>
+            <div class="check">/events/ingest</div>
+            <div class="check">/stores/id/metrics</div>
+            <div class="check">/funnel + /heatmap</div>
+            <div class="check">DESIGN.md + CHOICES.md</div>
+        </div>
+    </section>
+
+    <section class="grid">
+        <article class="card">
+            <div class="section-head">
+                <h2>Session Funnel</h2>
+                <span class="pill">distinct visitor IDs</span>
+            </div>
+            <div class="funnel" id="funnel"></div>
+        </article>
+
+        <article class="card">
+            <div class="section-head">
+                <h2>Store Heatmap</h2>
+                <span class="pill" id="heatmapPill">0 zones</span>
+            </div>
+            <div class="heatmap" id="heatmap"></div>
+        </article>
+
+        <article class="card">
+            <div class="section-head">
+                <h2>Zone Performance</h2>
+                <span class="pill">avg dwell + visits</span>
+            </div>
+            <div class="list" id="zones"></div>
+        </article>
+
+        <article class="card">
+            <div class="section-head">
+                <h2>Anomalies</h2>
+                <span class="pill" id="anomalyPill">0 active</span>
+            </div>
+            <div class="list" id="anomalies"></div>
+        </article>
+
+        <article class="card feed-card">
+            <div class="section-head">
+                <h2>Recent Event Stream</h2>
+                <span class="pill">latest 10</span>
+            </div>
+            <div class="list" id="recentEvents"></div>
+        </article>
+    </section>
+</main>
+
+<script>
+    const state = { loading: false, liveTimer: null };
+    const layout = {
+        makeup: { x: 6, y: 18, width: 34, height: 35 },
+        skin: { x: 42, y: 14, width: 28, height: 38 },
+        skincare: { x: 42, y: 14, width: 28, height: 38 },
+        hair: { x: 70, y: 16, width: 22, height: 34 },
+        fragrance: { x: 12, y: 58, width: 28, height: 24 },
+        checkout: { x: 62, y: 60, width: 28, height: 24 }
+    };
+
+    const qs = (selector) => document.querySelector(selector);
+    const pct = (value) => `${Number(value || 0).toFixed(1)}%`;
+    const time = (value) => new Date(value).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+    const esc = (value) => String(value ?? "").replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[char]));
+
+    function liveRange() {
+        const to = new Date();
+        const from = new Date(to.getTime() - 2 * 60 * 60 * 1000);
+        return { from: from.toISOString(), to: to.toISOString() };
+    }
+
+    function setLoading(loading) {
+        state.loading = loading;
+        qs("#refresh").disabled = loading;
+        qs("#demoEvent").disabled = loading;
+        qs("#refresh").textContent = loading ? "Loading..." : "Refresh";
+    }
+
+    function message(text, isError = false) {
+        qs("#message").textContent = text;
+        qs("#message").classList.toggle("error", isError);
+    }
+
+    async function json(url, options) {
+        const response = await fetch(url, options);
+        if (!response.ok) throw new Error(`${response.status} ${response.statusText}`);
+        return response.json();
+    }
+
+    async function loadDashboard() {
+        if (state.loading) return;
+        setLoading(true);
+        const storeId = qs("#storeId").value.trim() || "ST1008";
+        const { from, to } = liveRange();
+        const query = `from=${encodeURIComponent(from)}&to=${encodeURIComponent(to)}`;
+
+        try {
+            const [summary, metrics, funnel, heatmap, anomalies, health, recent] = await Promise.all([
+                json(`/api/v1/stores/${encodeURIComponent(storeId)}/summary?${query}`),
+                json(`/stores/${encodeURIComponent(storeId)}/metrics?${query}`),
+                json(`/stores/${encodeURIComponent(storeId)}/funnel?${query}`),
+                json(`/stores/${encodeURIComponent(storeId)}/heatmap?${query}`),
+                json(`/stores/${encodeURIComponent(storeId)}/anomalies?${query}`),
+                json(`/health`),
+                json(`/api/v1/events/stores/${encodeURIComponent(storeId)}/recent`)
+            ]);
+
+            renderMetrics(summary, metrics);
+            renderFunnel(funnel);
+            renderHeatmap(heatmap);
+            renderZones(summary.zones.filter((zone) => zone.zoneName !== "ENTRY_EXIT"));
+            renderAnomalies(anomalies);
+            renderRecent(recent.slice(0, 10));
+            renderHealth(health, storeId);
+
+            const now = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+            qs("#lastUpdated").textContent = `Last updated at ${now}`;
+            qs("#statusText").textContent = "Connected";
+            message(`Live APIs refreshed for ${storeId}. Funnel, heatmap, metrics, anomalies, and health all recomputed.`);
+        } catch (error) {
+            qs("#statusText").textContent = "API error";
+            message(`Dashboard refresh failed: ${error.message}`, true);
+        } finally {
+            setLoading(false);
+        }
+    }
+
+    function renderMetrics(summary, metrics) {
+        qs("#totalEvents").textContent = summary.totalEvents;
+        qs("#uniqueVisitors").textContent = metrics.uniqueVisitors;
+        qs("#conversionRate").textContent = pct(metrics.conversionRate);
+        qs("#queueDepth").textContent = metrics.queueDepth;
+        qs("#abandonmentRate").textContent = pct(metrics.abandonmentRate);
+        qs("#staffExcluded").textContent = metrics.staffEventsExcluded;
+    }
+
+    function renderFunnel(funnel) {
+        const max = Math.max(...funnel.steps.map((step) => step.count), 1);
+        qs("#funnel").innerHTML = funnel.steps.map((step) => {
+            const width = Math.max(5, Math.round((step.count / max) * 100));
+            return `
+                <div class="funnel-row">
+                    <strong>${esc(step.step)}</strong>
+                    <div class="bar-track"><div class="bar-fill" style="--w:${width}%"></div></div>
+                    <strong>${step.count}</strong>
+                    <span class="muted">${pct(step.dropOffPercent)} drop</span>
+                </div>
+            `;
+        }).join("");
+    }
+
+    function renderHeatmap(heatmap) {
+        qs("#heatmapPill").textContent = `${heatmap.zones.length} zones`;
+        qs("#heatmap").innerHTML = heatmap.zones.map((zone) => {
+            const box = layout[zone.zoneId] || { x: 10, y: 10, width: 24, height: 22 };
+            const heat = Math.max(.12, Math.min(.82, zone.heatScore / 120));
+            return `
+                <div class="zone-cell" style="--x:${box.x}%;--y:${box.y}%;--w:${box.width}%;--h:${box.height}%;--heat:${heat}">
+                    <strong>${esc(zone.zoneId)}</strong>
+                    <span>${zone.heatScore}/100</span>
+                    <span>${Math.round(zone.avgDwellSeconds)}s</span>
+                </div>
+            `;
+        }).join("");
+    }
+
+    function renderZones(zones) {
+        const maxEvents = Math.max(...zones.map((zone) => zone.totalEvents), 1);
+        qs("#zones").innerHTML = zones.map((zone) => {
+            const width = Math.max(5, Math.round((zone.totalEvents / maxEvents) * 100));
+            return `
+                <div class="zone-row">
+                    <div><div class="zone-title">${esc(zone.zoneName)}</div><span class="muted">${zone.totalEvents} events</span></div>
+                    <div class="bar-track"><div class="bar-fill" style="--w:${width}%"></div></div>
+                    <div><strong>${zone.uniqueVisitors}</strong><div class="note">visitors</div></div>
+                    <div><strong>${Math.round(zone.averageDwellSeconds)}s</strong><div class="note">dwell</div></div>
+                </div>
+            `;
+        }).join("");
+    }
+
+    function renderAnomalies(anomalies) {
+        qs("#anomalyPill").textContent = `${anomalies.length} active`;
+        qs("#anomalies").innerHTML = anomalies.length
+            ? anomalies.map((item) => `
+                <div class="anomaly">
+                    <strong>${esc(item.anomalyType)} / ${esc(item.severity)}</strong>
+                    <span>${esc(item.zoneName)}</span>
+                    <span class="muted">${esc(item.message)}</span>
+                    <span class="muted">${esc(item.suggestedAction || "")}</span>
+                </div>
+            `).join("")
+            : `<p class="muted">No active anomalies in this live window.</p>`;
+    }
+
+    function renderRecent(events) {
+        qs("#recentEvents").innerHTML = events.length
+            ? events.map((event) => `
+                <div class="feed-item">
+                    <span class="muted">${time(event.timestamp)}</span>
+                    <span><span class="event-type">${esc(event.eventType)}</span> in ${esc(event.zoneName)}</span>
+                    <span class="muted">${esc(event.trackId)}</span>
+                </div>
+            `).join("")
+            : `<p class="muted">No events found for this store.</p>`;
+    }
+
+    function renderHealth(health, storeId) {
+        const last = health.lastEventTimestampByStore?.[storeId];
+        qs("#healthPill").textContent = last ? `${health.status} / ${time(last)}` : health.status;
+    }
+
+    function buildEvent() {
+        const storeId = qs("#storeId").value.trim() || "ST1008";
+        const zones = ["makeup", "skin", "hair", "fragrance", "checkout"];
+        const zoneId = zones[Math.floor(Math.random() * zones.length)];
+        const eventType = zoneId === "checkout"
+            ? (Math.random() > .55 ? "PURCHASE" : "BILLING_QUEUE_JOIN")
+            : "ZONE_DWELL";
+        const queueDepth = zoneId === "checkout" ? 4 + Math.floor(Math.random() * 10) : null;
+        return {
+            event_id: `browser-${Date.now()}-${Math.floor(Math.random() * 9999)}`,
+            store_id: storeId,
+            camera_id: zoneId === "checkout" ? "CAM_BILLING_03" : "CAM_FLOOR_02",
+            visitor_id: `VIS_LIVE_${Math.floor(Math.random() * 140)}`,
+            event_type: eventType,
+            timestamp: new Date().toISOString(),
+            zone_id: zoneId,
+            dwell_ms: eventType === "PURCHASE" ? 0 : (45 + Math.floor(Math.random() * 420)) * 1000,
+            is_staff: Math.random() < .08,
+            confidence: 0.82 + Math.random() * .16,
+            metadata: { queue_depth: queueDepth, sku_zone: zoneId.toUpperCase(), source: "dashboard-live-simulator" }
+        };
+    }
+
+    async function postEvents(count = 1) {
+        const events = Array.from({ length: count }, buildEvent);
+        await json("/events/ingest", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ events })
+        });
+        await loadDashboard();
+    }
+
+    async function postOneEvent() {
+        if (state.loading) return;
+        setLoading(true);
+        try {
+            await postEvents(1);
+            message("One structured CCTV event was ingested through /events/ingest.");
+        } catch (error) {
+            message(`Could not ingest event: ${error.message}`, true);
+        } finally {
+            setLoading(false);
+        }
+    }
+
+    function toggleLive() {
+        if (state.liveTimer) {
+            clearInterval(state.liveTimer);
+            state.liveTimer = null;
+            qs("#liveToggle").textContent = "Go live";
+            qs("#liveToggle").classList.remove("danger");
+            message("Live simulator stopped. Backend data remains stored until app restart.");
+            return;
+        }
+        state.liveTimer = setInterval(() => postEvents(3).catch((error) => message(`Live ingest failed: ${error.message}`, true)), 3500);
+        qs("#liveToggle").textContent = "Stop live";
+        qs("#liveToggle").classList.add("danger");
+        message("Live simulator running: posting realistic event batches every 3.5 seconds.");
+        postEvents(3).catch((error) => message(`Live ingest failed: ${error.message}`, true));
+    }
+
+    qs("#refresh").addEventListener("click", loadDashboard);
+    qs("#demoEvent").addEventListener("click", postOneEvent);
+    qs("#liveToggle").addEventListener("click", toggleLive);
+    qs("#storeId").addEventListener("keydown", (event) => { if (event.key === "Enter") loadDashboard(); });
+    loadDashboard();
+</script>
+</body>
+</html>

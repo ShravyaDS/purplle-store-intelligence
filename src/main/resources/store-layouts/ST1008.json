@@ -1,0 +1,67 @@
+{
+  "store_id": "ST1008",
+  "store_name": "Brigade_Bangalore",
+  "city": "Bangalore",
+  "source_file": "Brigade Road - Store layoutc5f5d56.xlsx",
+  "open_hours": {
+    "timezone": "Asia/Kolkata",
+    "opens": "11:00",
+    "closes": "22:00"
+  },
+  "cameras": [
+    {
+      "camera_id": "CAM_ENTRY_01",
+      "source_hint": "CAM 1.mp4",
+      "role": "entry_exit",
+      "zones": ["ENTRY_EXIT"]
+    },
+    {
+      "camera_id": "CAM_FLOOR_02",
+      "source_hint": "CAM 2.mp4,CAM 3.mp4,CAM 4.mp4",
+      "role": "main_floor",
+      "zones": ["makeup", "skin", "hair", "fragrance"]
+    },
+    {
+      "camera_id": "CAM_BILLING_03",
+      "source_hint": "CAM 5.mp4",
+      "role": "billing",
+      "zones": ["checkout"]
+    }
+  ],
+  "zones": [
+    {
+      "zone_id": "makeup",
+      "label": "Makeup",
+      "sku_zone": "MAKEUP",
+      "grid": {"x": 6, "y": 18, "width": 34, "height": 35}
+    },
+    {
+      "zone_id": "skin",
+      "label": "Skin Care",
+      "sku_zone": "SKIN",
+      "grid": {"x": 42, "y": 14, "width": 28, "height": 38}
+    },
+    {
+      "zone_id": "hair",
+      "label": "Hair",
+      "sku_zone": "HAIR",
+      "grid": {"x": 70, "y": 16, "width": 22, "height": 34}
+    },
+    {
+      "zone_id": "fragrance",
+      "label": "Fragrance",
+      "sku_zone": "FRAGRANCE",
+      "grid": {"x": 12, "y": 58, "width": 28, "height": 24}
+    },
+    {
+      "zone_id": "checkout",
+      "label": "Billing Counter",
+      "sku_zone": "CHECKOUT",
+      "grid": {"x": 62, "y": 60, "width": 28, "height": 24}
+    }
+  ],
+  "notes": [
+    "The provided workbook contains the visual Brigade Road layout as embedded images rather than structured cell coordinates.",
+    "This JSON normalizes that layout into zone IDs and percentage grid coordinates used by the API, dashboard, and CV event producer."
+  ]
+}

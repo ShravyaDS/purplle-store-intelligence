@@ -1,0 +1,23 @@
+package com.example.purplle.model;
+
+public enum EventType {
+    ENTRY,
+    EXIT,
+    ZONE_ENTER,
+    ZONE_EXIT,
+    ZONE_DWELL,
+    BILLING_QUEUE_JOIN,
+    BILLING_QUEUE_LEAVE,
+    PURCHASE,
+    STAFF_DETECTED,
+    PERSON_DETECTED,
+    ZONE_ENTERED,
+    ZONE_EXITED,
+    DWELL_UPDATE,
+    QUEUE_UPDATE,
+    CHECKOUT_STARTED,
+    CHECKOUT_COMPLETED,
+    CROWDING,
+    STAFF_ASSISTANCE,
+    ANOMALY
+}

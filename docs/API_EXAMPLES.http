@@ -1,0 +1,36 @@
+### Ingest CCTV-derived event
+POST http://localhost:8080/api/v1/events
+Content-Type: application/json
+
+{
+  "eventId": "manual-queue-1",
+  "storeId": "purplle-demo-store",
+  "cameraId": "cam-1",
+  "trackId": "person-100",
+  "eventType": "QUEUE_UPDATE",
+  "zoneName": "checkout",
+  "timestamp": "2026-05-29T16:05:00Z",
+  "confidence": 0.94,
+  "dwellSeconds": 188,
+  "queueLength": 11,
+  "boundingBox": {
+    "x": 0.21,
+    "y": 0.18,
+    "width": 0.12,
+    "height": 0.41
+  },
+  "metadata": {
+    "model": "yolov8n",
+    "tracker": "bytetrack",
+    "frame": 123
+  }
+}
+
+### Store summary
+GET http://localhost:8080/api/v1/stores/purplle-demo-store/summary?from=2026-05-29T00:00:00Z&to=2026-05-30T00:00:00Z
+
+### Anomalies
+GET http://localhost:8080/api/v1/stores/purplle-demo-store/anomalies?from=2026-05-29T00:00:00Z&to=2026-05-30T00:00:00Z
+
+### Recent events
+GET http://localhost:8080/api/v1/events/stores/purplle-demo-store/recent

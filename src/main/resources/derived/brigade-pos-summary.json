@@ -1,0 +1,30 @@
+{
+  "source_file": "Brigade_Bangalore_10_April_26 (1)bc6219c.csv",
+  "store_id": "ST1008",
+  "store_name": "Brigade_Bangalore",
+  "city": "Bangalore",
+  "business_date": "2026-04-10",
+  "rows": 101,
+  "net_merchandise_value": 34831.74,
+  "top_departments_by_nmv": {
+    "makeup": 21939.09,
+    "skin": 9408.28,
+    "hair": 1957.15,
+    "personal-care": 763.8,
+    "bath-and-body": 514.42,
+    "fragrance": 249.0
+  },
+  "order_rows_by_hour": {
+    "12": 27,
+    "13": 6,
+    "14": 1,
+    "15": 6,
+    "16": 15,
+    "17": 7,
+    "18": 6,
+    "19": 27,
+    "20": 4,
+    "21": 2
+  },
+  "privacy_note": "Raw POS rows contain customer names and phone numbers, so only aggregate values are committed."
+}
